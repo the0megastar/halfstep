@@ -17,10 +17,13 @@ export function useInjectionRecords() {
   const fetchSeqRef = useRef(0);
   const busyRef = useRef(false);
   const channelRef = useRef<BroadcastChannel | null>(null);
+  const loadedRef = useRef(false);
 
   const refresh = useCallback(async () => {
     const seq = ++fetchSeqRef.current;
-    setLoading(true);
+    // Only the first load shows the loading state; later refreshes (focus,
+    // other tabs, household sync) swap records in place without a flash.
+    if (!loadedRef.current) setLoading(true);
     setRefreshError(null);
     try {
       const data = await loadInjections();
@@ -30,6 +33,7 @@ export function useInjectionRecords() {
         if (Array.isArray(data)) {
           setRecords(data);
           setLoaded(true);
+          loadedRef.current = true;
         } else {
           setLoaded(false);
           setRefreshError('Stored injection data format was unexpected.');
