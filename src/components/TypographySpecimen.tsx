@@ -153,7 +153,7 @@ export const HALFSTEP_SCALE_ITEMS: HalfstepTypeScaleItem[] = [
     weightName: 'SemiBold',
     trackingPx: '-0.28px',
     role: 'Compact card or table header',
-    defaultSample: 'Recent Injections Summary',
+    defaultSample: 'Recent Doses Summary',
   },
 
   // Copy
@@ -341,7 +341,7 @@ export const HALFSTEP_SCALE_ITEMS: HalfstepTypeScaleItem[] = [
     weightName: 'Medium',
     trackingPx: 'normal',
     role: 'Default standard button throughout the app',
-    defaultSample: 'Log Injection Now',
+    defaultSample: 'Record Insulin Given',
   },
   {
     token: 'text-button-12',

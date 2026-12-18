@@ -37,7 +37,7 @@ export function InjectionDetails({
     <>
       <header className="history-sheet-header">
         <h2 id="injection-detail-title" className="text-heading-16">
-          Injection details
+          Dose Details
         </h2>
       </header>
 

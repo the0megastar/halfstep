@@ -255,7 +255,7 @@ export function PassphraseSheet({ open, onClose, onSavedChange }: PassphraseShee
       {mode === 'edit' && (
         <form id={FORM_ID} className="passphrase-sheet-body" onSubmit={handleSave}>
           <p className="text-copy-13 passphrase-sheet-copy">
-            A passphrase seals a copy of the injection store. Matching phrases open the same sealed
+            A passphrase seals a copy of the dose history. Matching phrases open the same sealed
             copy.
           </p>
 

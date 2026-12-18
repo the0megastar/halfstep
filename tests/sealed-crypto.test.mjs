@@ -9,7 +9,7 @@ import {
 import { parseSealedPayloadV1 } from '../src/features/sealed/sealedStore.ts';
 import { deriveSealedStoreId } from '../src/features/sealed/sealedStoreId.ts';
 
-test('round-trip seals and unlocks injection history', async () => {
+test('round-trip seals and unlocks dose history', async () => {
   const passphrase = 'household-test-phrase';
   const injections = [
     { id: 'a', units: 1.5, status: 'active' },

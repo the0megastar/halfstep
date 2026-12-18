@@ -107,7 +107,7 @@ export function reviseInjection(
   now = Date.now(),
 ): Injection {
   if (record.status === 'voided') {
-    throw new Error('A voided entry cannot be edited. Record a new injection if needed.');
+    throw new Error('A voided entry cannot be edited. Record a new dose if needed.');
   }
   const error = validateInjection(values, now);
   if (error) throw new Error(error);

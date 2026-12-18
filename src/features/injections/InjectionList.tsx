@@ -86,7 +86,7 @@ export function InjectionList({
         <button type="button" className="history-primary" onClick={onStartCreate}>
           <Plus size={17} /> Record Insulin Given
         </button>
-        <p>No injections recorded on this device.</p>
+        <p className="history-empty text-copy-14">No doses recorded on this device.</p>
       </>
     );
   }
@@ -197,7 +197,7 @@ export function InjectionList({
                     )}
                     {record.status === 'active' && !timing && (
                       <span className="text-copy-13 injection-timing-error">
-                        Check injection time: device clock may have changed
+                        Check the dose time. The phone&apos;s clock may have changed.
                       </span>
                     )}
                   </>
