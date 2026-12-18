@@ -8,7 +8,7 @@ It is **not** a medical device, pump, CGM, or care-plan replacement. Always veri
 
 ## What it does
 
-- **Calculate** — Enter glucose and carbs. Halfstep shows food coverage, correction (when above target), half-unit rounding, and safety gates (low glucose, high glucose, high carb count, over locked maximum).
+- **Calculate** — Enter glucose and carbs. Choose Home / School / Gym (School is the default). Halfstep shows food coverage, correction (when above target), half-unit rounding, and safety gates (low glucose, high glucose, high carb count, over locked maximum). Gym uses the School carb ratio and subtracts 0.5 units from the rounded School dose (never below 0).
 - **History** — Log insulin given on this device (IndexedDB). Edit or void entries; originals stay in the local history trail.
 - **IOB chip** — Linear insulin-on-board estimate from locally logged doses and the locked duration of insulin action.
 - **Settings** — Appearance (Light / Dark / Automatic) and a read-only view of locked insulin parameters. Numbers are not edited in the app; change them in `lib/patient.ts` and rebuild.
@@ -21,7 +21,7 @@ Edit `lib/patient.ts` (then rebuild) to clone for another person. Current defaul
 | Parameter | Value |
 |-----------|--------|
 | Name (display) | Roman |
-| Carb ratio | 1 unit : 35 g (Home) / 55 g (School) |
+| Carb ratio | 1 unit : 35 g (Home) / 55 g (School); Gym = School − 0.5 u |
 | ISF | 135 mg/dL per unit |
 | Target glucose | 150 mg/dL |
 | Max suggested / logged dose | 5 units |

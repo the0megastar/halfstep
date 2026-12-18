@@ -31,11 +31,14 @@
 .chip {
   display: inline-flex;
   align-items: center;
+  height: 20px;
+  font-size: 12px;
   font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 4px;
+  padding: 0 8px;
+  border-radius: var(--radius-pill);
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  box-sizing: border-box;
 }
 
 .chip-locked {
@@ -121,7 +124,7 @@
   box-sizing: border-box;
   background: var(--bg-surface);
   border: 1px solid var(--border-card);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   padding: 14px 16px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
   z-index: 1000;
@@ -143,7 +146,7 @@
   padding: 8px 10px;
   background: var(--bg-surface-elevated, rgba(128, 128, 128, 0.04));
   border: 1px solid var(--border-subtle);
-  border-radius: 6px;
+  border-radius: var(--radius-inner);
 }
 
 .dropdown-metric-text {
@@ -200,7 +203,7 @@
   border: none;
   /* Extra trailing pad so the chip breathes without a fake time column */
   padding: 2px 12px 2px 6px;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   cursor: pointer;
   color: var(--text-main);
   display: inline-flex;
@@ -325,7 +328,7 @@
   max-width: calc(100vw - 24px);
   background: var(--bg-surface);
   border: 1px solid var(--border-card);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   padding: 14px 16px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.22);
   z-index: 1000;
@@ -343,7 +346,7 @@
   padding: 14px 16px;
   background: var(--bg-surface-elevated, rgba(128, 128, 128, 0.04));
   border: 1px solid var(--border-subtle);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   margin-bottom: 12px;
   box-sizing: border-box;
 }
@@ -429,7 +432,7 @@
   padding: 10px;
   background: var(--bg-base);
   border: 1px solid var(--border-subtle);
-  border-radius: 6px;
+  border-radius: var(--radius-inner);
 }
 
 .iob-item-primary {
@@ -514,7 +517,7 @@
   min-height: 44px;
   padding: 8px 12px;
   border: 0;
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: transparent;
   color: var(--text-muted);
   cursor: pointer;

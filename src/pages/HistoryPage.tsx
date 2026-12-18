@@ -79,7 +79,7 @@ export const HistoryPage = forwardRef<HistoryPageHandle, HistoryPageProps>(
     };
 
     return (
-      <section className="history-page" aria-label="Injection history">
+      <section className="history-page" aria-label="Dose history">
         {(workflow.state.view === 'history' ||
           workflow.state.view === 'detail' ||
           workflow.state.view === 'void' ||

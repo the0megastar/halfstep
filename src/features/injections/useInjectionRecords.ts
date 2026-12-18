@@ -36,13 +36,13 @@ export function useInjectionRecords() {
           loadedRef.current = true;
         } else {
           setLoaded(false);
-          setRefreshError('Stored injection data format was unexpected.');
+          setRefreshError('Stored dose data format was unexpected.');
         }
       }
     } catch (e) {
       if (seq === fetchSeqRef.current) {
         setLoaded(false);
-        setRefreshError((e as Error).message || 'Failed to load injection history.');
+        setRefreshError((e as Error).message || 'Failed to load dose history.');
       }
     } finally {
       if (seq === fetchSeqRef.current) {
@@ -76,7 +76,7 @@ export function useInjectionRecords() {
         // Local save already succeeded; cloud retry is Refresh / next save.
       });
     } catch (e) {
-      setSaveError((e as Error).message || 'Failed to save injection.');
+      setSaveError((e as Error).message || 'Failed to save dose.');
       throw e;
     } finally {
       busyRef.current = false;

@@ -45,6 +45,10 @@ html {
   font-size: 16px;
   scroll-behavior: smooth;
   color-scheme: light dark;
+  /* Extend the page backdrop through the home-indicator area */
+  height: calc(var(--shell-h, 100dvh) + env(safe-area-inset-bottom, 0px));
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 
 html[data-theme="light"] {
@@ -56,12 +60,17 @@ html[data-theme="dark"] {
 }
 
 body {
-  min-height: 100vh;
+  height: 100%;
   margin: 0;
+  overflow: hidden;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+#root {
+  height: 100%;
 }
 
 button, input, select, textarea {

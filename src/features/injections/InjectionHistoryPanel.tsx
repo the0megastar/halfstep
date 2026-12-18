@@ -59,9 +59,9 @@ export function getHistorySectionTitle(
 ): string {
   switch (view) {
     case 'history':
-      return 'Injection History';
+      return 'Dose History';
     case 'detail':
-      return 'Injection Details';
+      return 'Dose Details';
     case 'void':
       return 'Void This Entry?';
     case 'max-dose-warn':
@@ -71,7 +71,7 @@ export function getHistorySectionTitle(
     case 'form':
       return selectedRecord ? 'Edit Entry' : 'Record Insulin Given';
     default:
-      return 'Injection History';
+      return 'Dose History';
   }
 }
 
@@ -159,7 +159,7 @@ export function InjectionHistoryPanel({
           <button
             type="button"
             className="nav-btn"
-            aria-label="Close Injection History"
+            aria-label="Close Dose History"
             disabled={saving}
             onClick={onClose}
           >
@@ -194,7 +194,7 @@ export function InjectionHistoryPanel({
 
       {variant === 'page' && isRootList && (
         <span id="injection-title" className="sr-only">
-          Injection History
+          Dose History
         </span>
       )}
       {variant !== 'page' && (isRootList || state.view === 'detail' || state.view === 'void') && (

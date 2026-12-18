@@ -12,6 +12,11 @@ export const PATIENT = Object.freeze({
   carbRatio: 35,
   /** Grams of carbohydrate covered by 1 unit of insulin at school */
   schoolCarbRatio: 55,
+  /**
+   * Gym setting: units subtracted from the rounded School dose (floored at 0).
+   * Does not change Home/School carb ratios or correction math.
+   */
+  gymReductionUnits: 0.5,
   /** mg/dL glucose drop expected from 1 unit of insulin (ISF) */
   isf: 135,
   /** Target glucose for correction math (mg/dL) */

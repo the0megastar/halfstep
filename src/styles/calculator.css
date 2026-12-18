@@ -49,49 +49,7 @@
   margin-bottom: 0;
 }
 
-/* Clinical Alert Banners */
-/* Stacked clinical banners: tight between peers, 24px only under the group */
-.alert-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 24px;
-}
-
-.alert-banner {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 16px 18px;
-  border-radius: 12px;
-  margin-bottom: 0;
-  animation: slide-down 0.25s ease-out;
-}
-
-.alert-banner > svg {
-  /* Material 3 banner leading icon = 24dp; Apple inline SF Symbol ~20–24pt */
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
-@keyframes slide-down {
-  from { opacity: 0; transform: translateY(-8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.alert-banner h4 {
-  font-size: 0.95rem;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-
-.alert-banner p {
-  font-size: 0.85rem;
-  line-height: 1.45;
-}
-
+/* Warning colors (the original alert banners), reused by the safety tray pins. */
 .alert-critical {
   background-color: rgba(220, 50, 50, 0.12);
   border: 1px solid rgba(220, 50, 50, 0.35);
@@ -102,8 +60,8 @@
   border-color: rgba(235, 60, 60, 0.4);
   color: #ff9999;
 }
-[data-theme="dark"] .alert-critical h4 { color: #ffcccc; }
-.alert-critical svg { color: #e53935; flex-shrink: 0; margin-top: 2px; }
+[data-theme="dark"] .alert-critical strong { color: #ffcccc; }
+.alert-critical svg:first-child { color: #e53935; }
 
 .alert-warning {
   background-color: rgba(245, 158, 11, 0.12);
@@ -115,21 +73,8 @@
   border-color: rgba(255, 170, 0, 0.4);
   color: #ffe082;
 }
-[data-theme="dark"] .alert-warning h4 { color: #fff3c4; }
-.alert-warning svg { color: #f59e0b; flex-shrink: 0; margin-top: 2px; }
-
-.alert-caution {
-  background-color: rgba(100, 116, 139, 0.12);
-  border: 1px solid rgba(100, 116, 139, 0.3);
-  color: #475569;
-}
-[data-theme="dark"] .alert-caution {
-  background-color: rgba(148, 163, 184, 0.14);
-  border-color: rgba(148, 163, 184, 0.28);
-  color: #cbd5e1;
-}
-[data-theme="dark"] .alert-caution h4 { color: #f1f5f9; }
-.alert-caution svg { color: #64748b; flex-shrink: 0; margin-top: 2px; }
+[data-theme="dark"] .alert-warning strong { color: #fff3c4; }
+.alert-warning svg:first-child { color: #f59e0b; }
 
 /* Calculator Grid Layout */
 .calculator-layout {
@@ -137,13 +82,13 @@
   grid-template-columns: 1fr 1fr;
   gap: 24px;
   align-items: stretch;
-  margin-bottom: 24px;
+  margin-bottom: 8px;
 }
 
 .card-surface {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-card);
-  border-radius: var(--card-radius);
+  border-radius: var(--radius-card);
   padding: 28px;
   display: flex;
   flex-direction: column;
@@ -202,9 +147,11 @@
   position: relative;
   display: flex;
   align-items: center;
+  box-sizing: border-box;
+  height: var(--control-h);
   background-color: var(--bg-base);
   border: 1px solid var(--border-card);
-  border-radius: 5px;
+  border-radius: var(--radius-control);
   transition: border-color 0.15s ease, outline 0.15s ease;
 }
 
@@ -219,13 +166,15 @@
 }
 
 .input-container input {
+  box-sizing: border-box;
   width: 100%;
-  height: 68px;
+  height: 100%;
   background: transparent;
   border: none;
-  padding: 12px 85px 12px 18px;
-  font-size: 2rem;
+  padding: 0 68px 0 12px;
+  font-size: 24px;
   font-weight: 600;
+  line-height: 1;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
   outline: none;
@@ -233,10 +182,23 @@
 }
 
 .input-container input::placeholder {
+  color: transparent;
+}
+
+/* Native placeholders sit low in Chromium when the hint is smaller than the
+   number. This sample uses the same centering as the unit. */
+.input-sample {
+  position: absolute;
+  left: 12px;
+  font-size: 1rem;
+  font-weight: 400;
   color: var(--text-dim);
   opacity: 0.5;
-  font-weight: 400;
-  font-size: 1.4rem;
+  pointer-events: none;
+}
+
+.input-container input:not(:placeholder-shown) ~ .input-sample {
+  display: none;
 }
 
 .unit-pill {
@@ -273,7 +235,7 @@
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  border-radius: 6px;
+  border-radius: var(--radius-inner);
   font-size: 0.8rem;
   font-weight: 500;
   color: var(--text-muted);
@@ -283,43 +245,9 @@
   transition: all 0.15s ease;
 }
 
-/* Carb Ratio Segmented Control (Calculator) */
-.carb-ratio-segmented {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 4px;
-  padding: 4px;
-  margin-top: 10px;
-  border-radius: 10px;
-  background: var(--bg-surface-elevated);
-  border: 1px solid var(--border-subtle);
-}
-
-.carb-ratio-segment {
-  border: 0;
-  background: transparent;
-  color: var(--text-muted);
-  min-height: 38px;
-  border-radius: 8px;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.carb-ratio-segment:hover:not(.is-selected) {
-  color: var(--text-main);
-}
-
-.carb-ratio-segment.is-selected {
-  background: var(--bg-card);
-  color: var(--text-main);
-  font-weight: 600;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+/* Full-width Dose Setting row (uses shared .theme-segmented) */
+.dose-setting-row {
+  margin-top: 18px;
 }
 
 .btn-clear:hover {
@@ -417,7 +345,7 @@
 .dose-callout:not(.is-empty):not(.dose-low) {
   background-color: #3c4439 !important;
   border: 1px solid #555e50 !important;
-  border-radius: 6px;
+  border-radius: var(--radius-inner);
   padding: 16px 18px;
 }
 
@@ -427,6 +355,13 @@
   gap: 12px;
 }
 
+.dose-number-value {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
 .hero-dose-number {
   font-size: clamp(3.2rem, 5.5vw, 4.6rem);
   font-weight: 700;
@@ -434,6 +369,17 @@
   letter-spacing: -0.05em;
   font-variant-numeric: tabular-nums;
   color: #f7f6ee !important;
+}
+
+.dose-dash {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.09em;
+  min-height: 3px;
+  border-radius: var(--radius-pill);
+  /* Same near-white as the dose number: the dose box is dark olive in both themes. */
+  background: currentColor;
+  vertical-align: middle;
 }
 
 .hero-dose-unit {
@@ -496,7 +442,7 @@
   background-color: #3c4439 !important;
   border: 1px solid #555e50 !important;
   color: #f7f6ee !important;
-  border-radius: 5px;
+  border-radius: var(--radius-inner);
 }
 
 .breakdown-row-top {
@@ -581,7 +527,7 @@
   padding: 0;
   background-color: #3c4439 !important;
   border: 1px solid #555e50 !important;
-  border-radius: 5px;
+  border-radius: var(--radius-inner);
   overflow: hidden;
 }
 
@@ -789,7 +735,7 @@
   padding: 12px 14px;
   background-color: var(--bg-card);
   border: 1px solid var(--border-card);
-  border-radius: 5px;
+  border-radius: var(--radius-inner);
   transition: all 0.2s;
   min-width: 0;
   height: 100%;
@@ -931,18 +877,17 @@
   }
 
   .input-container input {
-    height: 52px;
-    font-size: 1.45rem;
-    padding: 8px 36px 8px 12px;
-  }
-
-  .input-container input::placeholder {
-    font-size: 1.15rem;
+    padding: 0 52px 0 12px;
   }
 
   .unit-pill {
     right: 10px;
     font-size: 0.75rem;
+  }
+
+  .input-sample {
+    left: 12px;
+    font-size: 0.95rem;
   }
 
   .field-error {
@@ -1033,7 +978,7 @@
     margin-top: 0;
     margin-bottom: 0;
     padding: 12px 14px;
-    border-radius: 5px;
+    border-radius: var(--radius-inner);
   }
 
   .estimate-main {
@@ -1218,7 +1163,7 @@
   
   .estimate-panel {
     padding: 12px 14px;
-    border-radius: 6px;
+    border-radius: var(--radius-inner);
     background-color: #3c4439 !important;
     border: 1px solid #555e50 !important;
   }

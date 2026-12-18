@@ -2,34 +2,57 @@ import type { ReactNode } from 'react';
 import { ClipboardPen } from 'lucide-react';
 import { formatTeachingAmount, unitWord, type CalculationResult } from '../../../lib/dose';
 import { estimateGlucoseAfterDose, formatEstimatedGlucose } from '../../../lib/estimate';
+import type { SettingDose } from '../../../lib/doseSetting';
 import { PATIENT } from '../../../lib/patient';
+import { doseHero } from './doseHero';
 
 export interface DoseResultProps {
   result: CalculationResult;
   onRecordDose?: (dose: number) => void;
   children?: ReactNode;
   carbRatio?: number;
+  /** Final dose after Home / School / Gym setting (null when no dose). */
+  settingResult?: SettingDose | null;
+  /** True when the final setting dose is over the locked maximum. */
+  overMax?: boolean;
 }
 
-export function DoseResult({ result, onRecordDose, children, carbRatio }: DoseResultProps) {
-  const isDoseAvailable =
-    result.total !== null && result.rounding !== null && !result.exceedsMaxDose;
-  const canRecord =
-    isDoseAvailable && !result.isLowGlucose && !result.exceedsMaxDose && result.rounding!.rounded > 0;
-  const doseUnits =
-    isDoseAvailable && !result.isLowGlucose && !result.exceedsMaxDose
-      ? result.rounding!.rounded
+export function DoseResult({
+  result,
+  onRecordDose,
+  children,
+  carbRatio,
+  settingResult = null,
+  overMax = false,
+}: DoseResultProps) {
+  const hasDose = result.total !== null && result.rounding !== null;
+  const calculated =
+    hasDose && !overMax && !result.isLowGlucose
+      ? (settingResult ? settingResult.dose : result.rounding!.rounded)
       : null;
+  const beforeRounding = settingResult ? settingResult.unrounded : result.total;
+  // Low glucose uses the dash (not "NO DOSE"); over-max also uses the dash.
+  const hero = result.isLowGlucose
+    ? ({ kind: 'noDose' } as const)
+    : doseHero({
+        hasDose,
+        overMax,
+        noDose: false,
+        shownDose: calculated,
+      });
+  const shownDose = hero.kind === 'dose' ? hero.dose : null;
+  const canRecord =
+    shownDose !== null && !result.isLowGlucose && !overMax && shownDose > 0;
   const estimate = estimateGlucoseAfterDose({
     glucose: result.glucose,
     carbs: result.carbs,
-    doseUnits,
+    doseUnits: shownDose,
     carbRatio,
   });
 
   const handleRecord = () => {
-    if (canRecord && onRecordDose) {
-      onRecordDose(result.rounding!.rounded);
+    if (canRecord && onRecordDose && shownDose !== null) {
+      onRecordDose(shownDose);
     }
   };
 
@@ -50,12 +73,12 @@ export function DoseResult({ result, onRecordDose, children, carbRatio }: DoseRe
           onClick={handleRecord}
           title={
             canRecord
-              ? `Log ${result.rounding!.rounded} ${unitWord(result.rounding!.rounded)} given`
+              ? `Log ${shownDose} ${unitWord(shownDose)} given`
               : 'Calculate a dose to log'
           }
           aria-label={
             canRecord
-              ? `Log ${result.rounding!.rounded} ${unitWord(result.rounding!.rounded)} given`
+              ? `Log ${shownDose} ${unitWord(shownDose)} given`
               : 'Calculate a dose to log'
           }
         >
@@ -65,37 +88,56 @@ export function DoseResult({ result, onRecordDose, children, carbRatio }: DoseRe
 
       <div className="dose-with-estimate">
         <div className="hero-dose-container">
-          {result.isLowGlucose ? (
-            <div className="dose-callout dose-low">
-              <div className="hero-dose-number text-low">NO DOSE</div>
+          {hero.kind === 'noDose' ? (
+            <div className="dose-callout is-empty">
+              <div className="dose-number-row">
+                <span className="dose-number-value">
+                  <span className="hero-dose-number dose-dash" aria-hidden="true" />
+                  <span className="sr-only">
+                    No dose shown. Glucose is at or below {PATIENT.lowGlucoseMgDl} mg/dL.
+                  </span>
+                </span>
+              </div>
               <div className="dose-sublabel text-copy-14">
                 Low glucose · Follow your hypoglycemia plan
               </div>
             </div>
-          ) : result.exceedsMaxDose ? (
+          ) : hero.kind === 'overMax' ? (
             <div className="dose-callout is-empty">
-              <div className="hero-dose-number">—</div>
+              <div className="dose-number-row">
+                <span className="dose-number-value">
+                  <span className="hero-dose-number dose-dash" aria-hidden="true" />
+                  <span className="sr-only">
+                    No dose shown. The math is over the {PATIENT.maxDoseUnits} unit maximum.
+                  </span>
+                </span>
+              </div>
               <div className="dose-sublabel text-copy-14">
                 Above locked maximum · Confirm the glucose and carb numbers
               </div>
             </div>
-          ) : isDoseAvailable ? (
+          ) : hero.kind === 'dose' ? (
             <div className="dose-callout">
               <div className="dose-number-row">
-                <span className="hero-dose-number">{result.rounding!.rounded.toFixed(1)}</span>
+                <span className="hero-dose-number">{hero.dose.toFixed(1)}</span>
                 <span className="hero-dose-unit text-heading-20">
-                  {unitWord(result.rounding!.rounded)}
+                  {unitWord(hero.dose)}
                 </span>
               </div>
               <div className="dose-meta-row">
                 <span className="exact-text text-copy-13">
-                  Before rounding: <strong>{formatTeachingAmount(result.total)}</strong>
+                  Before rounding: <strong>{formatTeachingAmount(beforeRounding)}</strong>
                 </span>
               </div>
             </div>
           ) : (
             <div className="dose-callout is-empty">
-              <div className="hero-dose-number">—</div>
+              <div className="dose-number-row">
+                <span className="dose-number-value">
+                  <span className="hero-dose-number dose-dash" aria-hidden="true" />
+                  <span className="sr-only">No dose yet</span>
+                </span>
+              </div>
               <div className="dose-sublabel text-copy-14">Glucose and carbs produce a dose here</div>
             </div>
           )}

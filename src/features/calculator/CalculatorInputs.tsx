@@ -1,5 +1,6 @@
 import { Droplet, Utensils, RotateCcw } from 'lucide-react';
-import { type CarbRatioContext } from '../../../lib/patient';
+import type { DoseSetting } from '../../../lib/doseSetting';
+import { DoseSettingControl } from './DoseSettingControl';
 
 export interface CalculatorInputsProps {
   glucose: string;
@@ -9,8 +10,8 @@ export interface CalculatorInputsProps {
   onClear: () => void;
   glucoseError: boolean;
   carbsError: boolean;
-  carbRatioContext: CarbRatioContext;
-  onCarbRatioContextChange: (context: CarbRatioContext) => void;
+  doseSetting: DoseSetting;
+  onDoseSettingChange: (setting: DoseSetting) => void;
 }
 
 export function CalculatorInputs({
@@ -21,8 +22,8 @@ export function CalculatorInputs({
   onClear,
   glucoseError,
   carbsError,
-  carbRatioContext,
-  onCarbRatioContextChange,
+  doseSetting,
+  onDoseSettingChange,
 }: CalculatorInputsProps) {
   const showClear = glucose !== '' || carbs !== '';
 
@@ -68,6 +69,9 @@ export function CalculatorInputs({
               placeholder="e.g. 185"
               aria-invalid={glucoseError}
             />
+            <span className="input-sample" aria-hidden="true">
+              e.g. 185
+            </span>
             <span className="unit-pill">mg/dL</span>
           </div>
           {glucoseError && (
@@ -94,6 +98,9 @@ export function CalculatorInputs({
               placeholder="e.g. 45"
               aria-invalid={carbsError}
             />
+            <span className="input-sample" aria-hidden="true">
+              e.g. 45
+            </span>
             <span className="unit-pill">
               <span className="unit-full">grams</span>
               <span className="unit-compact">g</span>
@@ -102,33 +109,10 @@ export function CalculatorInputs({
           {carbsError && (
             <p className="field-error">Enter zero or a positive number of grams.</p>
           )}
-
-          <div
-            className="carb-ratio-segmented"
-            role="radiogroup"
-            aria-label="Carb ratio context"
-          >
-            <button
-              type="button"
-              role="radio"
-              aria-checked={carbRatioContext === 'home'}
-              className={`carb-ratio-segment${carbRatioContext === 'home' ? ' is-selected' : ''}`}
-              onClick={() => onCarbRatioContextChange('home')}
-            >
-              Home
-            </button>
-            <button
-              type="button"
-              role="radio"
-              aria-checked={carbRatioContext === 'school'}
-              className={`carb-ratio-segment${carbRatioContext === 'school' ? ' is-selected' : ''}`}
-              onClick={() => onCarbRatioContextChange('school')}
-            >
-              School
-            </button>
-          </div>
         </div>
       </div>
+
+      <DoseSettingControl value={doseSetting} onChange={onDoseSettingChange} />
     </section>
   );
 }

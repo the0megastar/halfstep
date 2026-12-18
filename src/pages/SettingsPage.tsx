@@ -3,6 +3,7 @@ import { Lock, Unlock } from 'lucide-react';
 import { PATIENT } from '../../lib/patient';
 import type { ThemePreference } from '../app/useTheme';
 import { PageHeader } from '../components/ui/PageHeader';
+import { SegmentedControl } from '../components/ui/SegmentedControl';
 import { PassphraseSheet } from '../features/sealed/PassphraseSheet';
 import { isPassphraseSaved } from '../features/sealed/sealedPassphrase';
 
@@ -66,24 +67,12 @@ export function SettingsPage({
         <h2 className="text-heading-16" id="appearance-heading">
           Appearance
         </h2>
-        <div
-          className="theme-segmented"
-          role="radiogroup"
-          aria-labelledby="appearance-heading"
-        >
-          {THEME_OPTIONS.map((opt) => (
-            <button
-              key={opt.value}
-              type="button"
-              role="radio"
-              aria-checked={themePreference === opt.value}
-              className={`theme-segment${themePreference === opt.value ? ' is-selected' : ''}`}
-              onClick={() => onThemePreferenceChange(opt.value)}
-            >
-              {opt.label}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          options={THEME_OPTIONS}
+          value={themePreference}
+          onChange={onThemePreferenceChange}
+          labelledBy="appearance-heading"
+        />
       </div>
 
       <div className="card-surface settings-card settings-card--locked">
@@ -107,6 +96,12 @@ export function SettingsPage({
           <div className="settings-metric-row" role="listitem">
             <span className="settings-metric-name text-label-14">Carb Ratio (School)</span>
             <span className="settings-metric-val text-label-14">1u : {PATIENT.schoolCarbRatio}g</span>
+          </div>
+          <div className="settings-metric-row" role="listitem">
+            <span className="settings-metric-name text-label-14">Gym Reduction</span>
+            <span className="settings-metric-val text-label-14">
+              −{PATIENT.gymReductionUnits}u from School
+            </span>
           </div>
           <div className="settings-metric-row" role="listitem">
             <span className="settings-metric-name text-label-14">Sensitivity (ISF)</span>
@@ -148,12 +143,13 @@ export function SettingsPage({
         <div className="settings-teaching text-copy-13">
           <p>
             Carb ratio turns food grams into insulin. The ratio adjusts between Home (1:{PATIENT.carbRatio}) and
-            School (1:{PATIENT.schoolCarbRatio}) to match insulin needs across the day. Sensitivity (ISF) turns how far glucose sits
-            above target into a correction.
+            School (1:{PATIENT.schoolCarbRatio}) to match insulin needs across the day. Gym uses the School
+            ratio, then subtracts {PATIENT.gymReductionUnits} unit from the rounded School dose (never below 0).
+            Sensitivity (ISF) turns how far glucose sits above target into a correction.
           </p>
           <p>
             The suggested dose is food coverage plus correction, then rounded to the nearest half
-            unit.
+            unit. School is the default setting on Calculate.
           </p>
           <p>
             Insulin on board fades in a straight line over {diaLabel}. The maximum dose is a hard
