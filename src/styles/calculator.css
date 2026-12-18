@@ -283,18 +283,23 @@
   transition: all 0.15s ease;
 }
 
-/* Carb Ratio Segmented Control (Calculator) */
+/* Dose Setting Segmented Control (Calculator) — Home / School / Gym */
+.dose-setting-row {
+  margin-top: 14px;
+}
+
+.dose-setting-segmented,
 .carb-ratio-segmented {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 4px;
   padding: 4px;
-  margin-top: 10px;
   border-radius: 10px;
   background: var(--bg-surface-elevated);
   border: 1px solid var(--border-subtle);
 }
 
+.dose-setting-segment,
 .carb-ratio-segment {
   border: 0;
   background: transparent;
@@ -311,10 +316,12 @@
   transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
 }
 
+.dose-setting-segment:hover:not(.is-selected),
 .carb-ratio-segment:hover:not(.is-selected) {
   color: var(--text-main);
 }
 
+.dose-setting-segment.is-selected,
 .carb-ratio-segment.is-selected {
   background: var(--bg-card);
   color: var(--text-main);

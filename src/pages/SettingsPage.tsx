@@ -109,6 +109,12 @@ export function SettingsPage({
             <span className="settings-metric-val text-label-14">1u : {PATIENT.schoolCarbRatio}g</span>
           </div>
           <div className="settings-metric-row" role="listitem">
+            <span className="settings-metric-name text-label-14">Gym Reduction</span>
+            <span className="settings-metric-val text-label-14">
+              −{PATIENT.gymReductionUnits}u from School
+            </span>
+          </div>
+          <div className="settings-metric-row" role="listitem">
             <span className="settings-metric-name text-label-14">Sensitivity (ISF)</span>
             <span className="settings-metric-val text-label-14">{PATIENT.isf} mg/dL</span>
           </div>
@@ -148,12 +154,13 @@ export function SettingsPage({
         <div className="settings-teaching text-copy-13">
           <p>
             Carb ratio turns food grams into insulin. The ratio adjusts between Home (1:{PATIENT.carbRatio}) and
-            School (1:{PATIENT.schoolCarbRatio}) to match insulin needs across the day. Sensitivity (ISF) turns how far glucose sits
-            above target into a correction.
+            School (1:{PATIENT.schoolCarbRatio}) to match insulin needs across the day. Gym uses the School
+            ratio, then subtracts {PATIENT.gymReductionUnits} unit from the rounded School dose (never below 0).
+            Sensitivity (ISF) turns how far glucose sits above target into a correction.
           </p>
           <p>
             The suggested dose is food coverage plus correction, then rounded to the nearest half
-            unit.
+            unit. School is the default setting on Calculate.
           </p>
           <p>
             Insulin on board fades in a straight line over {diaLabel}. The maximum dose is a hard

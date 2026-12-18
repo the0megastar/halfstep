@@ -1,13 +1,20 @@
 import React, { useEffect, useState } from 'react';
-import { AlertCircle, AlertTriangle, Info } from 'lucide-react';
 import { calculate, type CalculationResult } from '../../lib/dose';
-import { PATIENT, CARB_RATIOS, type CarbRatioContext } from '../../lib/patient';
+import { PATIENT } from '../../lib/patient';
+import {
+  DEFAULT_DOSE_SETTING,
+  settingCarbRatio,
+  settingDose,
+  settingLabel,
+  type DoseSetting,
+} from '../../lib/doseSetting';
 import { createInjection, generateUUID } from '../../lib/injections';
 import { saveInjection } from '../../lib/storage';
 import { CalculatorInputs } from '../features/calculator/CalculatorInputs';
 import { DoseResult } from '../features/calculator/DoseResult';
 import { DoseBreakdown } from '../features/calculator/DoseBreakdown';
 import { ClinicalFormula } from '../features/calculator/ClinicalFormula';
+import { SafetyStack } from '../features/calculator/SafetyStack';
 import { PageHeader } from '../components/ui/PageHeader';
 
 export interface CalculatorPageProps {
@@ -19,14 +26,16 @@ export interface CalculatorPageProps {
 export function CalculatorPage({ onDoseLogged, onResultChange }: CalculatorPageProps) {
   const [glucose, setGlucose] = useState('');
   const [carbs, setCarbs] = useState('');
-  const [carbRatioContext, setCarbRatioContext] = useState<CarbRatioContext>('home');
+  const [doseSetting, setDoseSetting] = useState<DoseSetting>(DEFAULT_DOSE_SETTING);
   const [pendingDose, setPendingDose] = useState<number | null>(null);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [justLogged, setJustLogged] = useState(false);
 
-  const activeCarbRatio = CARB_RATIOS[carbRatioContext];
+  const activeCarbRatio = settingCarbRatio(doseSetting);
   const result: CalculationResult = calculate(glucose, carbs, activeCarbRatio);
+  const settingResult = settingDose(result, doseSetting);
+  const overMax = settingResult?.exceedsMaxDose ?? false;
   const glucoseError = glucose.trim() !== '' && result.glucose === null;
   const carbsError = carbs.trim() !== '' && result.carbs === null;
 
@@ -98,70 +107,13 @@ export function CalculatorPage({ onDoseLogged, onResultChange }: CalculatorPageP
         intro="Double-check insulin math with clear, step-by-step arithmetic."
       />
 
-{justLogged && (
+      {justLogged && (
         <p className="local-notice text-copy-13" role="status">
           Dose logged on this device. It appears in History and IOB.
         </p>
       )}
 
-      {(result.isLowGlucose ||
-        result.isHighGlucose ||
-        result.isHighCarbs ||
-        result.exceedsMaxDose) && (
-        <div className="alert-stack">
-          {result.isLowGlucose && (
-            <div className="alert-banner alert-critical" role="alert">
-              <AlertCircle size={24} />
-              <div>
-                <h4>Glucose is low ({result.glucose} mg/dL)</h4>
-                <p>
-                  Halfstep does not suggest insulin at or below {PATIENT.lowGlucoseMgDl} mg/dL.
-                  Follow your hypoglycemia plan from your care team.
-                </p>
-              </div>
-            </div>
-          )}
-
-          {result.isHighGlucose && (
-            <div className="alert-banner alert-warning" role="alert">
-              <AlertTriangle size={24} />
-              <div>
-                <h4>Unusually high glucose ({result.glucose} mg/dL)</h4>
-                <p>
-                  Confirm the meter or CGM reading. When glucose is this high, follow your care
-                  team plan for high glucose and ketone checks.
-                </p>
-              </div>
-            </div>
-          )}
-
-          {result.isHighCarbs && (
-            <div className="alert-banner alert-caution" role="alert">
-              <Info size={24} />
-              <div>
-                <h4>Large carb amount ({result.carbs} grams)</h4>
-                <p>
-                  That is above the {PATIENT.highCarbsGrams} g check gate in this build. Confirm
-                  the carb count.
-                </p>
-              </div>
-            </div>
-          )}
-
-          {result.exceedsMaxDose && !result.isLowGlucose && (
-            <div className="alert-banner alert-warning" role="alert">
-              <AlertTriangle size={24} />
-              <div>
-                <h4>Above locked maximum ({PATIENT.maxDoseUnits} units)</h4>
-                <p>
-                  The half-unit math is above this build’s locked maximum. Confirm the glucose and
-                  carb numbers.
-                </p>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
+      <SafetyStack result={result} exceedsMaxDose={overMax} />
 
       <div className="calculator-layout">
         <CalculatorInputs
@@ -172,12 +124,24 @@ export function CalculatorPage({ onDoseLogged, onResultChange }: CalculatorPageP
           onClear={handleClear}
           glucoseError={glucoseError}
           carbsError={carbsError}
-          carbRatioContext={carbRatioContext}
-          onCarbRatioContextChange={setCarbRatioContext}
+          doseSetting={doseSetting}
+          onDoseSettingChange={setDoseSetting}
         />
 
-        <DoseResult result={result} onRecordDose={requestRecord} carbRatio={activeCarbRatio}>
-          <DoseBreakdown result={result} carbRatio={activeCarbRatio} />
+        <DoseResult
+          result={result}
+          onRecordDose={requestRecord}
+          carbRatio={activeCarbRatio}
+          settingResult={settingResult}
+          overMax={overMax}
+        >
+          <DoseBreakdown
+            result={result}
+            carbRatio={activeCarbRatio}
+            doseSetting={doseSetting}
+            settingResult={settingResult}
+            overMax={overMax}
+          />
         </DoseResult>
       </div>
 
@@ -219,6 +183,10 @@ export function CalculatorPage({ onDoseLogged, onResultChange }: CalculatorPageP
                 <dd>
                   {pendingDose.toFixed(1)} units {PATIENT.insulinName}
                 </dd>
+              </div>
+              <div className="confirm-row">
+                <dt>Setting</dt>
+                <dd>{settingLabel(doseSetting)}</dd>
               </div>
               <div className="confirm-row">
                 <dt>Glucose</dt>

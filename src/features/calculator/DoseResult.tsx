@@ -2,34 +2,46 @@ import type { ReactNode } from 'react';
 import { ClipboardPen } from 'lucide-react';
 import { formatTeachingAmount, unitWord, type CalculationResult } from '../../../lib/dose';
 import { estimateGlucoseAfterDose, formatEstimatedGlucose } from '../../../lib/estimate';
-import { PATIENT } from '../../../lib/patient';
+import type { SettingDose } from '../../../lib/doseSetting';
 
 export interface DoseResultProps {
   result: CalculationResult;
   onRecordDose?: (dose: number) => void;
   children?: ReactNode;
   carbRatio?: number;
+  /** Final dose after Home / School / Gym setting (null when no dose). */
+  settingResult?: SettingDose | null;
+  /** True when the final setting dose is over the locked maximum. */
+  overMax?: boolean;
 }
 
-export function DoseResult({ result, onRecordDose, children, carbRatio }: DoseResultProps) {
+export function DoseResult({
+  result,
+  onRecordDose,
+  children,
+  carbRatio,
+  settingResult = null,
+  overMax = false,
+}: DoseResultProps) {
   const isDoseAvailable =
-    result.total !== null && result.rounding !== null && !result.exceedsMaxDose;
-  const canRecord =
-    isDoseAvailable && !result.isLowGlucose && !result.exceedsMaxDose && result.rounding!.rounded > 0;
-  const doseUnits =
-    isDoseAvailable && !result.isLowGlucose && !result.exceedsMaxDose
-      ? result.rounding!.rounded
+    result.total !== null && result.rounding !== null && !overMax;
+  const shownDose =
+    isDoseAvailable && !result.isLowGlucose
+      ? (settingResult ? settingResult.dose : result.rounding!.rounded)
       : null;
+  const beforeRounding = settingResult ? settingResult.unrounded : result.total;
+  const canRecord =
+    shownDose !== null && !result.isLowGlucose && !overMax && shownDose > 0;
   const estimate = estimateGlucoseAfterDose({
     glucose: result.glucose,
     carbs: result.carbs,
-    doseUnits,
+    doseUnits: shownDose,
     carbRatio,
   });
 
   const handleRecord = () => {
-    if (canRecord && onRecordDose) {
-      onRecordDose(result.rounding!.rounded);
+    if (canRecord && onRecordDose && shownDose !== null) {
+      onRecordDose(shownDose);
     }
   };
 
@@ -50,12 +62,12 @@ export function DoseResult({ result, onRecordDose, children, carbRatio }: DoseRe
           onClick={handleRecord}
           title={
             canRecord
-              ? `Log ${result.rounding!.rounded} ${unitWord(result.rounding!.rounded)} given`
+              ? `Log ${shownDose} ${unitWord(shownDose)} given`
               : 'Calculate a dose to log'
           }
           aria-label={
             canRecord
-              ? `Log ${result.rounding!.rounded} ${unitWord(result.rounding!.rounded)} given`
+              ? `Log ${shownDose} ${unitWord(shownDose)} given`
               : 'Calculate a dose to log'
           }
         >
@@ -72,24 +84,24 @@ export function DoseResult({ result, onRecordDose, children, carbRatio }: DoseRe
                 Low glucose · Follow your hypoglycemia plan
               </div>
             </div>
-          ) : result.exceedsMaxDose ? (
+          ) : overMax ? (
             <div className="dose-callout is-empty">
               <div className="hero-dose-number">—</div>
               <div className="dose-sublabel text-copy-14">
                 Above locked maximum · Confirm the glucose and carb numbers
               </div>
             </div>
-          ) : isDoseAvailable ? (
+          ) : shownDose !== null ? (
             <div className="dose-callout">
               <div className="dose-number-row">
-                <span className="hero-dose-number">{result.rounding!.rounded.toFixed(1)}</span>
+                <span className="hero-dose-number">{shownDose.toFixed(1)}</span>
                 <span className="hero-dose-unit text-heading-20">
-                  {unitWord(result.rounding!.rounded)}
+                  {unitWord(shownDose)}
                 </span>
               </div>
               <div className="dose-meta-row">
                 <span className="exact-text text-copy-13">
-                  Before rounding: <strong>{formatTeachingAmount(result.total)}</strong>
+                  Before rounding: <strong>{formatTeachingAmount(beforeRounding)}</strong>
                 </span>
               </div>
             </div>

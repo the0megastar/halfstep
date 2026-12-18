@@ -2,15 +2,36 @@ import { useState } from 'react';
 import type { ReactNode } from 'react';
 import { Utensils, Droplet, CheckCircle2, ChevronDown } from 'lucide-react';
 import { displayCompactUnits, type CalculationResult } from '../../../lib/dose';
+import {
+  gymReductionSentence,
+  type DoseSetting,
+  type SettingDose,
+} from '../../../lib/doseSetting';
 import { PATIENT } from '../../../lib/patient';
 
 export interface DoseBreakdownProps {
   result: CalculationResult;
   carbRatio?: number;
+  doseSetting?: DoseSetting;
+  settingResult?: SettingDose | null;
+  /** True when the final setting dose is over the locked maximum. */
+  overMax?: boolean;
 }
 
-export function DoseBreakdown({ result, carbRatio = PATIENT.carbRatio }: DoseBreakdownProps) {
+export function DoseBreakdown({
+  result,
+  carbRatio = PATIENT.carbRatio,
+  doseSetting = 'school',
+  settingResult = null,
+  overMax,
+}: DoseBreakdownProps) {
   const [isMathExpanded, setIsMathExpanded] = useState(false);
+  const isOverMax = overMax ?? result.exceedsMaxDose;
+
+  const settingSentence =
+    settingResult && !result.isLowGlucose && !isOverMax && doseSetting === 'gym'
+      ? gymReductionSentence(settingResult)
+      : null;
 
   const foodFormula =
     result.carbs !== null ? (
@@ -30,7 +51,7 @@ export function DoseBreakdown({ result, carbRatio = PATIENT.carbRatio }: DoseBre
     );
 
   // Low / over-max: keep formulas for checking, but do not present unit amounts like a dose
-  const suppressPartUnits = result.isLowGlucose || result.exceedsMaxDose;
+  const suppressPartUnits = result.isLowGlucose || isOverMax;
 
   const foodValue = suppressPartUnits ? (
     <span className="breakdown-value text-label-14 dim">—</span>
@@ -84,7 +105,7 @@ export function DoseBreakdown({ result, carbRatio = PATIENT.carbRatio }: DoseBre
     );
   }
 
-  if (result.exceedsMaxDose) {
+  if (isOverMax) {
     correctionValue = <span className="breakdown-value text-label-14 dim">—</span>;
   }
 
@@ -120,7 +141,6 @@ export function DoseBreakdown({ result, carbRatio = PATIENT.carbRatio }: DoseBre
         </div>
       </div>
 
-
       {(result.glucose !== null || result.carbs !== null) && (
         <div className="teaching-box">
           <button
@@ -142,7 +162,10 @@ export function DoseBreakdown({ result, carbRatio = PATIENT.carbRatio }: DoseBre
           </button>
           {isMathExpanded && (
             <div id="math-explanation" className="teaching-content">
-              <p className="teaching-sentence text-copy-13">{result.casualSentence}</p>
+              <p className="teaching-sentence text-copy-13">
+                {result.casualSentence}
+                {settingSentence && ` ${settingSentence}`}
+              </p>
             </div>
           )}
         </div>
