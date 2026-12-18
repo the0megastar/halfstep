@@ -69,6 +69,9 @@ export function CalculatorInputs({
               placeholder="e.g. 185"
               aria-invalid={glucoseError}
             />
+            <span className="input-sample" aria-hidden="true">
+              e.g. 185
+            </span>
             <span className="unit-pill">mg/dL</span>
           </div>
           {glucoseError && (
@@ -95,6 +98,9 @@ export function CalculatorInputs({
               placeholder="e.g. 45"
               aria-invalid={carbsError}
             />
+            <span className="input-sample" aria-hidden="true">
+              e.g. 45
+            </span>
             <span className="unit-pill">
               <span className="unit-full">grams</span>
               <span className="unit-compact">g</span>

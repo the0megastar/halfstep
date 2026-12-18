@@ -2,6 +2,7 @@ import {
   DOSE_SETTING_OPTIONS,
   type DoseSetting,
 } from '../../../lib/doseSetting';
+import { SegmentedControl } from '../../components/ui/SegmentedControl';
 
 export interface DoseSettingControlProps {
   value: DoseSetting;
@@ -14,25 +15,13 @@ export interface DoseSettingControlProps {
 export function DoseSettingControl({ value, onChange, labelledBy }: DoseSettingControlProps) {
   return (
     <div className="dose-setting-row">
-      <div
-        className="dose-setting-segmented"
-        role="radiogroup"
-        aria-label={labelledBy ? undefined : 'Dose Setting'}
-        aria-labelledby={labelledBy}
-      >
-        {DOSE_SETTING_OPTIONS.map((option) => (
-          <button
-            key={option.value}
-            type="button"
-            role="radio"
-            aria-checked={value === option.value}
-            className={`dose-setting-segment${value === option.value ? ' is-selected' : ''}`}
-            onClick={() => onChange(option.value)}
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
+      <SegmentedControl
+        options={DOSE_SETTING_OPTIONS}
+        value={value}
+        onChange={onChange}
+        labelledBy={labelledBy}
+        label={labelledBy ? undefined : 'Dose Setting'}
+      />
     </div>
   );
 }

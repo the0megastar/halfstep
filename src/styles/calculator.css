@@ -82,13 +82,13 @@
   grid-template-columns: 1fr 1fr;
   gap: 24px;
   align-items: stretch;
-  margin-bottom: 24px;
+  margin-bottom: 8px;
 }
 
 .card-surface {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-card);
-  border-radius: var(--card-radius);
+  border-radius: var(--radius-card);
   padding: 28px;
   display: flex;
   flex-direction: column;
@@ -147,9 +147,11 @@
   position: relative;
   display: flex;
   align-items: center;
+  box-sizing: border-box;
+  height: var(--control-h);
   background-color: var(--bg-base);
   border: 1px solid var(--border-card);
-  border-radius: 5px;
+  border-radius: var(--radius-control);
   transition: border-color 0.15s ease, outline 0.15s ease;
 }
 
@@ -164,13 +166,15 @@
 }
 
 .input-container input {
+  box-sizing: border-box;
   width: 100%;
-  height: 68px;
+  height: 100%;
   background: transparent;
   border: none;
-  padding: 12px 85px 12px 18px;
-  font-size: 2rem;
+  padding: 0 68px 0 12px;
+  font-size: 24px;
   font-weight: 600;
+  line-height: 1;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
   outline: none;
@@ -178,10 +182,23 @@
 }
 
 .input-container input::placeholder {
+  color: transparent;
+}
+
+/* Native placeholders sit low in Chromium when the hint is smaller than the
+   number. This sample uses the same centering as the unit. */
+.input-sample {
+  position: absolute;
+  left: 12px;
+  font-size: 1rem;
+  font-weight: 400;
   color: var(--text-dim);
   opacity: 0.5;
-  font-weight: 400;
-  font-size: 1.4rem;
+  pointer-events: none;
+}
+
+.input-container input:not(:placeholder-shown) ~ .input-sample {
+  display: none;
 }
 
 .unit-pill {
@@ -218,7 +235,7 @@
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  border-radius: 6px;
+  border-radius: var(--radius-inner);
   font-size: 0.8rem;
   font-weight: 500;
   color: var(--text-muted);
@@ -228,50 +245,9 @@
   transition: all 0.15s ease;
 }
 
-/* Dose Setting Segmented Control (Calculator) — Home / School / Gym */
+/* Full-width Dose Setting row (uses shared .theme-segmented) */
 .dose-setting-row {
-  margin-top: 14px;
-}
-
-.dose-setting-segmented,
-.carb-ratio-segmented {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 4px;
-  padding: 4px;
-  border-radius: 10px;
-  background: var(--bg-surface-elevated);
-  border: 1px solid var(--border-subtle);
-}
-
-.dose-setting-segment,
-.carb-ratio-segment {
-  border: 0;
-  background: transparent;
-  color: var(--text-muted);
-  min-height: 38px;
-  border-radius: 8px;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.dose-setting-segment:hover:not(.is-selected),
-.carb-ratio-segment:hover:not(.is-selected) {
-  color: var(--text-main);
-}
-
-.dose-setting-segment.is-selected,
-.carb-ratio-segment.is-selected {
-  background: var(--bg-card);
-  color: var(--text-main);
-  font-weight: 600;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  margin-top: 18px;
 }
 
 .btn-clear:hover {
@@ -369,7 +345,7 @@
 .dose-callout:not(.is-empty):not(.dose-low) {
   background-color: #3c4439 !important;
   border: 1px solid #555e50 !important;
-  border-radius: 6px;
+  border-radius: var(--radius-inner);
   padding: 16px 18px;
 }
 
@@ -466,7 +442,7 @@
   background-color: #3c4439 !important;
   border: 1px solid #555e50 !important;
   color: #f7f6ee !important;
-  border-radius: 5px;
+  border-radius: var(--radius-inner);
 }
 
 .breakdown-row-top {
@@ -551,7 +527,7 @@
   padding: 0;
   background-color: #3c4439 !important;
   border: 1px solid #555e50 !important;
-  border-radius: 5px;
+  border-radius: var(--radius-inner);
   overflow: hidden;
 }
 
@@ -759,7 +735,7 @@
   padding: 12px 14px;
   background-color: var(--bg-card);
   border: 1px solid var(--border-card);
-  border-radius: 5px;
+  border-radius: var(--radius-inner);
   transition: all 0.2s;
   min-width: 0;
   height: 100%;
@@ -901,18 +877,17 @@
   }
 
   .input-container input {
-    height: 52px;
-    font-size: 1.45rem;
-    padding: 8px 36px 8px 12px;
-  }
-
-  .input-container input::placeholder {
-    font-size: 1.15rem;
+    padding: 0 52px 0 12px;
   }
 
   .unit-pill {
     right: 10px;
     font-size: 0.75rem;
+  }
+
+  .input-sample {
+    left: 12px;
+    font-size: 0.95rem;
   }
 
   .field-error {
@@ -1003,7 +978,7 @@
     margin-top: 0;
     margin-bottom: 0;
     padding: 12px 14px;
-    border-radius: 5px;
+    border-radius: var(--radius-inner);
   }
 
   .estimate-main {
@@ -1188,7 +1163,7 @@
   
   .estimate-panel {
     padding: 12px 14px;
-    border-radius: 6px;
+    border-radius: var(--radius-inner);
     background-color: #3c4439 !important;
     border: 1px solid #555e50 !important;
   }

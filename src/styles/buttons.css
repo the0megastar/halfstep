@@ -1,0 +1,124 @@
+/* ==========================================================================
+   Buttons: primary, secondary, ghost, destructive
+   At most one filled button (primary or destructive) per surface.
+   Legacy .btn-* class names map to the same look for existing call sites.
+   ========================================================================== */
+
+.btn,
+.btn-primary,
+.btn-secondary,
+.btn-ghost,
+.btn-destructive,
+.btn-destructive-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-main);
+  cursor: pointer;
+  box-sizing: border-box;
+  user-select: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn:focus-visible,
+.btn-primary:focus-visible,
+.btn-secondary:focus-visible,
+.btn-ghost:focus-visible,
+.btn-destructive:focus-visible,
+.btn-destructive-solid:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.btn:disabled,
+.btn-primary:disabled,
+.btn-secondary:disabled,
+.btn-ghost:disabled,
+.btn-destructive:disabled,
+.btn-destructive-solid:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn--primary,
+.btn-primary {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--btn-primary-text, #ffffff);
+}
+
+.btn--primary:hover:not(:disabled),
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn--secondary,
+.btn-secondary {
+  background: var(--bg-surface-elevated);
+  color: var(--text-main);
+}
+
+.btn--secondary:hover:not(:disabled),
+.btn-secondary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--text-main) 8%, var(--bg-surface-elevated));
+}
+
+.btn--ghost,
+.btn-ghost {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.btn--ghost:hover:not(:disabled),
+.btn-ghost:hover:not(:disabled) {
+  background: var(--bg-surface-elevated);
+  color: var(--text-main);
+}
+
+.btn--destructive,
+.btn-destructive,
+.btn-destructive-solid {
+  background: var(--btn-destructive-bg);
+  border-color: var(--btn-destructive-bg);
+  color: #ffffff;
+}
+
+.btn--destructive:hover:not(:disabled),
+.btn-destructive:hover:not(:disabled),
+.btn-destructive-solid:hover:not(:disabled) {
+  background: var(--btn-destructive-hover);
+  border-color: var(--btn-destructive-hover);
+}
+
+/* Compact trailing action for list rows */
+.btn.btn--compact {
+  position: relative;
+  width: auto;
+  min-height: 36px;
+  height: 36px;
+  padding: 0 12px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn.btn--compact::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+  min-width: 44px;
+  min-height: 44px;
+}

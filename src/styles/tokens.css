@@ -24,17 +24,14 @@
   --accent-hover: #84371c;
   --accent-subtle: #f2e5da;
 
-  /* Corner radius scale (aligned with private suite where needed) */
+  /* Corner radius scale: cards, controls, nested inner elements, pills */
   --radius-card: 12px;
   --radius-control: 10px;
   --radius-inner: 6px;
   --radius-pill: 9999px;
-  --card-radius: 6px;
+  --card-radius: var(--radius-card);
+  /* Height of every control: buttons, steppers and segmented controls. */
   --control-h: 44px;
-  --page-gap: 1rem;
-  --glucose-low: #c62828;
-  --glucose-in-range: #247345;
-  --glucose-high: #c2410c;
   --panel-result-bg: #e8eadf;
   --panel-result-border: #a4aa98;
   --panel-result-text: #252723;
@@ -43,11 +40,18 @@
   --dose-stage-border: #b8c0ad;
 
   --btn-primary-text: #ffffff;
+  --btn-destructive-bg: var(--danger);
+  --btn-destructive-hover: var(--danger-hover);
   --danger: #c62828;
   --danger-hover: #b71c1c;
   --danger-subtle: #fde8e8;
   --danger-border: #f8b4b4;
   --danger-text: #c62828;
+  /* Glucose low, in range and high */
+  --glucose-low: #c62828;
+  --glucose-in-range: #247345;
+  --glucose-high: #c2410c;
+  --glucose-high-mark: #e67700;
 
   /* Semantic UI Tokens */
   --focus-ring: rgba(165, 71, 39, 0.4);
@@ -55,6 +59,8 @@
   --timer-track: rgba(0, 0, 0, 0.08);
   --timer-progress: var(--accent-primary);
   --safe-margin: 12px;
+  /* Vertical gap between cards on tab pages */
+  --page-gap: 1rem;
 
   font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   background-color: var(--bg-base);
@@ -84,12 +90,8 @@
   --radius-control: 10px;
   --radius-inner: 6px;
   --radius-pill: 9999px;
-  --card-radius: 6px;
+  --card-radius: var(--radius-card);
   --control-h: 44px;
-  --page-gap: 1rem;
-  --glucose-low: #ef5350;
-  --glucose-in-range: #2ec27e;
-  --glucose-high: #f97316;
   --panel-result-bg: #272b26;
   --panel-result-border: #555e50;
   --panel-result-text: #f7f6ee;
@@ -98,11 +100,18 @@
   --dose-stage-border: #555e50;
 
   --btn-primary-text: #20211f;
+  /* Solid red fill: darkened so white text stays >= 4.5:1 */
+  --btn-destructive-bg: #d32f2f;
+  --btn-destructive-hover: #c62828;
   --danger: #ef5350;
   --danger-hover: #f44336;
   --danger-subtle: rgba(239, 83, 80, 0.15);
   --danger-border: rgba(239, 83, 80, 0.4);
   --danger-text: #ef5350;
+  --glucose-low: #ef5350;
+  --glucose-in-range: #2ec27e;
+  --glucose-high: #f97316;
+  --glucose-high-mark: #f97316;
 
   /* Semantic UI Tokens */
   --focus-ring: rgba(239, 170, 135, 0.4);
@@ -110,6 +119,7 @@
   --timer-track: rgba(255, 255, 255, 0.1);
   --timer-progress: var(--accent-primary);
   --safe-margin: 12px;
+  --page-gap: 1rem;
 
   font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   background-color: var(--bg-base);

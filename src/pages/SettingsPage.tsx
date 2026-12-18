@@ -3,6 +3,7 @@ import { Lock, Unlock } from 'lucide-react';
 import { PATIENT } from '../../lib/patient';
 import type { ThemePreference } from '../app/useTheme';
 import { PageHeader } from '../components/ui/PageHeader';
+import { SegmentedControl } from '../components/ui/SegmentedControl';
 import { PassphraseSheet } from '../features/sealed/PassphraseSheet';
 import { isPassphraseSaved } from '../features/sealed/sealedPassphrase';
 
@@ -66,24 +67,12 @@ export function SettingsPage({
         <h2 className="text-heading-16" id="appearance-heading">
           Appearance
         </h2>
-        <div
-          className="theme-segmented"
-          role="radiogroup"
-          aria-labelledby="appearance-heading"
-        >
-          {THEME_OPTIONS.map((opt) => (
-            <button
-              key={opt.value}
-              type="button"
-              role="radio"
-              aria-checked={themePreference === opt.value}
-              className={`theme-segment${themePreference === opt.value ? ' is-selected' : ''}`}
-              onClick={() => onThemePreferenceChange(opt.value)}
-            >
-              {opt.label}
-            </button>
-          ))}
-        </div>
+        <SegmentedControl
+          options={THEME_OPTIONS}
+          value={themePreference}
+          onChange={onThemePreferenceChange}
+          labelledBy="appearance-heading"
+        />
       </div>
 
       <div className="card-surface settings-card settings-card--locked">

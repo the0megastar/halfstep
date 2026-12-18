@@ -7,6 +7,7 @@
 @import './styles/tokens.css';
 @import './styles/base.css';
 @import './styles/typography.css';
+@import './styles/buttons.css';
 @import './styles/layout.css';
 @import './styles/calculator.css';
 @import './styles/safety.css';

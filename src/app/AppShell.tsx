@@ -46,7 +46,9 @@ export function AppShell({
         </div>
       </header>
 
-      <main className="workspace">{children}</main>
+      <div className="workspace-frame">
+        <main className="workspace">{children}</main>
+      </div>
     </div>
   );
 }
