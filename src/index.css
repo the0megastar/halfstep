@@ -9,6 +9,7 @@
 @import './styles/typography.css';
 @import './styles/layout.css';
 @import './styles/calculator.css';
+@import './styles/safety.css';
 @import './styles/dropdowns.css';
 @import './styles/dialog.css';
 @import './styles/specimen.css';

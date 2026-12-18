@@ -24,7 +24,17 @@
   --accent-hover: #84371c;
   --accent-subtle: #f2e5da;
 
+  /* Corner radius scale (aligned with private suite where needed) */
+  --radius-card: 12px;
+  --radius-control: 10px;
+  --radius-inner: 6px;
+  --radius-pill: 9999px;
   --card-radius: 6px;
+  --control-h: 44px;
+  --page-gap: 1rem;
+  --glucose-low: #c62828;
+  --glucose-in-range: #247345;
+  --glucose-high: #c2410c;
   --panel-result-bg: #e8eadf;
   --panel-result-border: #a4aa98;
   --panel-result-text: #252723;
@@ -70,7 +80,16 @@
   --accent-hover: #f4bea2;
   --accent-subtle: #3c3028;
 
+  --radius-card: 12px;
+  --radius-control: 10px;
+  --radius-inner: 6px;
+  --radius-pill: 9999px;
   --card-radius: 6px;
+  --control-h: 44px;
+  --page-gap: 1rem;
+  --glucose-low: #ef5350;
+  --glucose-in-range: #2ec27e;
+  --glucose-high: #f97316;
   --panel-result-bg: #272b26;
   --panel-result-border: #555e50;
   --panel-result-text: #f7f6ee;

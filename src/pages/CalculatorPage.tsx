@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { calculate, type CalculationResult } from '../../lib/dose';
 import { PATIENT } from '../../lib/patient';
 import {
@@ -8,6 +8,7 @@ import {
   settingLabel,
   type DoseSetting,
 } from '../../lib/doseSetting';
+import { buildSafetyRows, type SafetyAction } from '../../lib/safetyStack';
 import { createInjection, generateUUID } from '../../lib/injections';
 import { saveInjection } from '../../lib/storage';
 import { CalculatorInputs } from '../features/calculator/CalculatorInputs';
@@ -36,8 +37,45 @@ export function CalculatorPage({ onDoseLogged, onResultChange }: CalculatorPageP
   const result: CalculationResult = calculate(glucose, carbs, activeCarbRatio);
   const settingResult = settingDose(result, doseSetting);
   const overMax = settingResult?.exceedsMaxDose ?? false;
+  const shownDose =
+    result.isLowGlucose || overMax || !settingResult ? null : settingResult.dose;
+  const safetyRows = useMemo(
+    () =>
+      buildSafetyRows({
+        result,
+        dose: shownDose,
+        doseSetting,
+        carbRatio: activeCarbRatio,
+      }),
+    [
+      result.isLowGlucose,
+      result.isHighGlucose,
+      result.isHighCarbs,
+      result.glucose,
+      result.carbs,
+      result.total,
+      result.exceedsMaxDose,
+      shownDose,
+      doseSetting,
+      activeCarbRatio,
+      overMax,
+    ],
+  );
   const glucoseError = glucose.trim() !== '' && result.glucose === null;
   const carbsError = carbs.trim() !== '' && result.carbs === null;
+
+  const focusField = (id: string) => {
+    const el = document.getElementById(id) as HTMLInputElement | null;
+    if (!el) return;
+    el.focus();
+    el.select();
+  };
+
+  const handleSafetyAction = (action: SafetyAction) => {
+    if (action.kind === 'editGlucose') focusField('input-glucose');
+    else if (action.kind === 'editCarbs') focusField('input-carbs');
+    // useDose is advisory on public Calculate (no dose stepper); ignore for now.
+  };
 
   const handleClear = () => {
     setGlucose('');
@@ -113,7 +151,7 @@ export function CalculatorPage({ onDoseLogged, onResultChange }: CalculatorPageP
         </p>
       )}
 
-      <SafetyStack result={result} exceedsMaxDose={overMax} />
+      <SafetyStack rows={safetyRows} onAction={handleSafetyAction} />
 
       <div className="calculator-layout">
         <CalculatorInputs

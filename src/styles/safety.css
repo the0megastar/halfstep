@@ -1,0 +1,160 @@
+/* Fixed safety tray under the header. Sheets use the warning-reason rows.
+   Colors come from .alert-critical / .alert-warning (calculator.css). */
+
+/* Narrow fallback copy, swapped by a container query (CopyText). */
+.copy-container { container: copy / inline-size; }
+.copy-container--value { container: copy-value / inline-size; }
+.copy-short { display: none; }
+@container copy (max-width: 240px) {
+  .copy-full { display: none; }
+  .copy-short { display: inline; }
+}
+@container copy-value (max-width: 180px) {
+  .copy-full { display: none; }
+  .copy-short { display: inline; }
+}
+
+.tray-cards {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
+  overflow: hidden;
+  background: var(--bg-base);
+  box-shadow: 0 12px 24px rgb(0 0 0 / 14%);
+}
+
+.tray-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 8px;
+  row-gap: 2px;
+  align-items: start;
+  padding: 12px 16px;
+  border-width: 0;
+  margin: 0;
+}
+
+.tray-card + .tray-card {
+  border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.tray-card-icon {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.tray-card-title {
+  display: block;
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+}
+
+.tray-card-detail {
+  display: block;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: pre-line;
+  margin-top: 2px;
+}
+
+.tray-card-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.tray-pin-title {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+}
+.tray-pin-more,
+.tray-pin-body {
+  font-size: 14px;
+  line-height: 20px;
+  white-space: pre-line;
+}
+.tray-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.tray-card-action {
+  min-height: 44px;
+  margin: -10px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.tray-card-action--quiet {
+  color: var(--text-muted);
+  font-weight: 500;
+  text-decoration: none;
+}
+@media (max-width: 359px) {
+  .tray-card-action {
+    grid-column: 2 / -1;
+    justify-self: end;
+    margin: 0 0 -10px;
+  }
+}
+
+/* In-flow tray for public Calculate (same look as private pinned notes). */
+.tray-pin-wrap {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 24px;
+  background: var(--bg-base);
+  box-shadow: 0 12px 24px rgb(0 0 0 / 14%);
+}
+.tray-pin {
+  padding: 0 16px;
+  border-width: 0;
+}
+.tray-pin + .tray-pin {
+  border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+.tray-pin-head {
+  all: unset;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  cursor: pointer;
+}
+.tray-pin-head:focus-visible { outline: 2px solid; }
+.tray-pin-head[aria-expanded='true'] .tray-pin-more { display: none; }
+.tray-pin-head[aria-expanded='true'] .tray-pin-chevron { transform: rotate(180deg); }
+.tray-pin-body {
+  margin-top: -12px;
+  padding: 0 0 8px 24px;
+}
+.tray-pin-text {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  white-space: nowrap;
+}
+.tray-pin-chevron {
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}

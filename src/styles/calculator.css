@@ -49,49 +49,7 @@
   margin-bottom: 0;
 }
 
-/* Clinical Alert Banners */
-/* Stacked clinical banners: tight between peers, 24px only under the group */
-.alert-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 24px;
-}
-
-.alert-banner {
-  display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 16px 18px;
-  border-radius: 12px;
-  margin-bottom: 0;
-  animation: slide-down 0.25s ease-out;
-}
-
-.alert-banner > svg {
-  /* Material 3 banner leading icon = 24dp; Apple inline SF Symbol ~20–24pt */
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
-  margin-top: 1px;
-}
-
-@keyframes slide-down {
-  from { opacity: 0; transform: translateY(-8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.alert-banner h4 {
-  font-size: 0.95rem;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-
-.alert-banner p {
-  font-size: 0.85rem;
-  line-height: 1.45;
-}
-
+/* Warning colors (the original alert banners), reused by the safety tray pins. */
 .alert-critical {
   background-color: rgba(220, 50, 50, 0.12);
   border: 1px solid rgba(220, 50, 50, 0.35);
@@ -102,8 +60,8 @@
   border-color: rgba(235, 60, 60, 0.4);
   color: #ff9999;
 }
-[data-theme="dark"] .alert-critical h4 { color: #ffcccc; }
-.alert-critical svg { color: #e53935; flex-shrink: 0; margin-top: 2px; }
+[data-theme="dark"] .alert-critical strong { color: #ffcccc; }
+.alert-critical svg:first-child { color: #e53935; }
 
 .alert-warning {
   background-color: rgba(245, 158, 11, 0.12);
@@ -115,21 +73,8 @@
   border-color: rgba(255, 170, 0, 0.4);
   color: #ffe082;
 }
-[data-theme="dark"] .alert-warning h4 { color: #fff3c4; }
-.alert-warning svg { color: #f59e0b; flex-shrink: 0; margin-top: 2px; }
-
-.alert-caution {
-  background-color: rgba(100, 116, 139, 0.12);
-  border: 1px solid rgba(100, 116, 139, 0.3);
-  color: #475569;
-}
-[data-theme="dark"] .alert-caution {
-  background-color: rgba(148, 163, 184, 0.14);
-  border-color: rgba(148, 163, 184, 0.28);
-  color: #cbd5e1;
-}
-[data-theme="dark"] .alert-caution h4 { color: #f1f5f9; }
-.alert-caution svg { color: #64748b; flex-shrink: 0; margin-top: 2px; }
+[data-theme="dark"] .alert-warning strong { color: #fff3c4; }
+.alert-warning svg:first-child { color: #f59e0b; }
 
 /* Calculator Grid Layout */
 .calculator-layout {
@@ -434,6 +379,13 @@
   gap: 12px;
 }
 
+.dose-number-value {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
 .hero-dose-number {
   font-size: clamp(3.2rem, 5.5vw, 4.6rem);
   font-weight: 700;
@@ -441,6 +393,17 @@
   letter-spacing: -0.05em;
   font-variant-numeric: tabular-nums;
   color: #f7f6ee !important;
+}
+
+.dose-dash {
+  display: inline-block;
+  width: 0.5em;
+  height: 0.09em;
+  min-height: 3px;
+  border-radius: var(--radius-pill);
+  /* Same near-white as the dose number: the dose box is dark olive in both themes. */
+  background: currentColor;
+  vertical-align: middle;
 }
 
 .hero-dose-unit {
